@@ -4,11 +4,60 @@
 package org.example;
 
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
-    @Test void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+
+    @Test
+    void zipEqualLengthIntegerLists() {
+        List<Integer> nums1 = List.of(1, 3, 5, 7);
+        List<Integer> nums2 = List.of(2, 4, 6, 8);
+
+        List<Integer> result = App.zip(nums1, nums2);
+
+        assertEquals(List.of(1, 2, 3, 4, 5, 6, 7, 8), result);
+    }
+
+    @Test
+    void zipStringListsWithDifferentLengths() {
+        List<String> colors1 = List.of("Red", "Green", "Blue");
+        List<String> colors2 = List.of("White", "Black", "Orange", "Pink", "Fuschia");
+
+        List<String> result = App.zip(colors1, colors2);
+
+        assertEquals(List.of("Red", "White", "Green", "Black", "Blue", "Orange", "Pink", "Fuschia"),  result);
+    }
+
+    @Test
+    void zipWhenFirstListIsShorter() {
+        List<Integer> list1 = List.of(1, 3);
+        List<Integer> list2 = List.of(2, 4, 6, 8);
+
+        List<Integer> result = App.zip(list1, list2);
+
+        assertEquals(List.of(1, 2, 3, 4, 6, 8), result);
+    }
+
+    @Test
+    void zipWhenSecondListIsShorter() {
+        List<Integer> list1 = List.of(1, 3, 5, 7);
+        List<Integer> list2 = List.of(2, 4);
+
+        List<Integer> result = App.zip(list1, list2);
+
+        assertEquals(List.of(1, 2, 3, 4, 5, 7), result);
+    }
+
+    @Test
+    void zipWithEmptyLists() {
+        List<Integer> list1 = List.of();
+        List<Integer> list2 = List.of();
+
+        List<Integer> result = App.zip(list1, list2);
+
+        assertTrue(result.isEmpty());
     }
 }
